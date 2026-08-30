@@ -1,0 +1,17 @@
+.env
+*.key
+data/raw/*
+data/interim/*
+data/output/*
+data/cache/*
+!data/**/.gitkeep
+docs/validation_sample.csv
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.DS_Store
+.vscode/
+.idea/
