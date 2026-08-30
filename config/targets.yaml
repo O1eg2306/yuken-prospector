@@ -1,0 +1,54 @@
+# Target profile. This is the only file that needs editing to change what
+# the pipeline looks for — the person operating it is not a developer.
+
+sectors:
+  recruitment:
+    label: "recruitment agency"
+    sic_codes: ["78109", "78200", "78300"]
+    weight: 20
+    thesis: "CV screening and shortlisting is the clearest automation case — results visible within a week"
+
+  accounting:
+    label: "accountancy practice"
+    sic_codes: ["69201", "69202", "69203"]
+    weight: 18
+    thesis: "document processing takes up most of the team's time"
+
+  consultancy:
+    label: "consultancy"
+    sic_codes: ["70229"]
+    weight: 15
+    thesis: "they sell consultant hours, so automating routine work goes straight to margin"
+
+  marketing:
+    label: "marketing agency"
+    sic_codes: ["73110", "73120"]
+    weight: 15
+    thesis: "AI tooling is already on the agenda in this sector — the question is how, not why"
+
+  legal:
+    label: "law firm"
+    sic_codes: ["69101", "69102", "69109"]
+    weight: 12
+    thesis: "document review and standard contracts lend themselves to automation"
+
+  it_services:
+    label: "IT company"
+    sic_codes: ["62020", "62090"]
+    weight: 10
+    thesis: "technically literate audience, short decision cycle"
+
+filters:
+  location: "London"
+  incorporated_from: "2010-01-01"
+  company_status: "active"
+
+# Maximum with this configuration: 10 + 15 + 20 + 20 + 10 + 20 = 95
+scoring:
+  has_website: 10
+  has_role_email: 15
+  hiring_now: 20
+  has_careers_page: 5
+  team_size_in_range: 20      # 10-250 staff
+  incorporated_3plus_years: 10
+  # sector_weight comes from the sectors block above
